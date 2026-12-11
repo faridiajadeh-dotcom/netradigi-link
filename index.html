@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Netradigi — Jasa Pembuatan Website Profesional</title>
+  <meta name="description"
+    content="Bantu bisnis Anda tampil kredibel & mudah ditemukan di internet. Landing page, website bisnis, dan toko online siap pakai." />
+  <meta name="theme-color" content="#0f0d36" />
+
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:title" content="Netradigi — Jasa Pembuatan Website Profesional" />
+  <meta property="og:description"
+    content="Website cepat, responsif, dan berorientasi konversi untuk UMKM, Bisnis, dan Toko Online." />
+  <meta property="og:type" content="website" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              950: '#0f0d36',
+              900: '#131144',
+              800: '#1b175c',
+            },
+            gold: {
+              DEFAULT: '#e2c290',
+              light: '#f0dab3',
+              dark: '#cfa86e',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #0f0d36;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(226, 194, 144, 0.12) 0%, transparent 42%),
+        radial-gradient(circle at 85% 25%, rgba(99, 102, 241, 0.18) 0%, transparent 45%),
+        radial-gradient(circle at 50% 90%, rgba(27, 23, 92, 0.9) 0%, transparent 60%),
+        linear-gradient(160deg, #0f0d36 0%, #151248 50%, #1b175c 100%);
+      background-attachment: fixed;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Subtle architectural grid overlay */
+    .bg-grid-pattern {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      background-size: 32px 32px;
+      mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, black 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, black 35%, transparent 100%);
+    }
+
+    /* Sharp Glassmorphism */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.045);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 12px 36px -8px rgba(7, 5, 28, 0.55), inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .glass-card-highlight {
+      background: linear-gradient(145deg, rgba(226, 194, 144, 0.09) 0%, rgba(255, 255, 255, 0.04) 100%);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(226, 194, 144, 0.38);
+      box-shadow: 0 14px 40px -10px rgba(226, 194, 144, 0.14), inset 0 1px 0 0 rgba(226, 194, 144, 0.22);
+    }
+
+    /* Smooth accordion transition using CSS grid */
+    .accordion-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .accordion-item.is-open .accordion-content {
+      grid-template-rows: 1fr;
+    }
+
+    .accordion-inner {
+      overflow: hidden;
+    }
+
+    .accordion-chevron {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .accordion-item.is-open .accordion-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Hide scrollbar for horizontal showcase */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Subtle pulse ring on form highlight */
+    @keyframes formHighlight {
+      0% {
+        box-shadow: 0 0 0 0 rgba(226, 194, 144, 0.45);
+      }
+
+      100% {
+        box-shadow: 0 0 0 14px rgba(226, 194, 144, 0);
+      }
+    }
+
+    .ring-pulse {
+      animation: formHighlight 0.9s ease-out;
+    }
+
+    /* Subtle shake for validation */
+    @keyframes shake {
+
+      0%,
+      100% {
+        transform: translateX(0);
+      }
+
+      25% {
+        transform: translateX(-5px);
+      }
+
+      75% {
+        transform: translateX(5px);
+      }
+    }
+
+    .animate-shake {
+      animation: shake 0.3s ease-in-out;
+    }
+  </style>
+</head>
+
+<body
+  class="min-h-screen text-white antialiased relative overflow-x-hidden selection:bg-[#e2c290] selection:text-[#0f0d36]">
+
+  <!-- Background Grid & Ambient Glows -->
+  <div class="fixed inset-0 pointer-events-none z-0">
+    <div class="absolute inset-0 bg-grid-pattern"></div>
+    <div
+      class="absolute -top-24 left-1/2 -translate-x-1/2 w-[36rem] h-[20rem] rounded-full bg-[#e2c290]/10 blur-[110px]">
+    </div>
+    <div class="absolute bottom-0 right-0 w-72 h-72 rounded-full bg-indigo-500/15 blur-[100px]"></div>
+  </div>
+
+    <!-- Responsive Split Wrapper (Mobile: 1 kolom, Desktop lg+: 2 kolom 50/50) -->
+    <div class="relative z-10 min-h-screen lg:grid lg:grid-cols-2">
+
+      <!-- Left Column: Bio Link & Interactive Content -->
+      <div class="flex justify-center lg:border-r lg:border-white/10">
+        <main class="w-full max-w-md px-4 pt-8 pb-12 space-y-7">
+
+          <!-- 1. Header Profil & Monogram Logo -->
+          <header class="text-center space-y-3.5">
+            <!-- Logo Resmi Netradigi -->
+            <div class="relative inline-flex items-center justify-center">
+              <div class="absolute inset-0 rounded-2xl bg-[#e2c290]/20 blur-xl"></div>
+              <div
+                class="relative w-20 h-20 rounded-2xl border-none overflow-hidden flex items-center justify-center shadow-2xl">
+                <img src="assets/netradigi-logo.jpg" alt="Logo Resmi Netradigi"
+                  class="w-full h-full object-cover scale-110" />
+              </div>
+            </div>
+
+            <!-- Status Indicator -->
+            <div class="flex justify-center">
+              <div
+                class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-400/25 text-emerald-300 text-[11px] font-medium tracking-wide">
+                <span class="relative flex h-2 w-2">
+                  <span
+                    class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                  <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+                </span>
+                Slot Pengerjaan Tersedia
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <h1 class="text-2xl font-extrabold tracking-tight text-white">
+                Netradigi
+              </h1>
+              <p class="text-[13px] leading-relaxed text-indigo-200/85 max-w-xs mx-auto">
+                Agensi pembuatan website modern untuk bantu bisnis Anda tampil kredibel, cepat, &amp; siap konversi.
+              </p>
+            </div>
+
+            <!-- Quick Value Pills -->
+            <div class="flex items-center justify-center gap-2 pt-0.5 text-[11px] text-indigo-200/75">
+              <span
+                class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/10">
+                <svg class="w-3 h-3 text-[#e2c290]" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                </svg>
+                Fast Loading
+              </span>
+              <span
+                class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/10">
+                <svg class="w-3 h-3 text-[#e2c290]" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="14" height="20" x="5" y="2" rx="2" ry="2" />
+                  <path d="M12 18h.01" />
+                </svg>
+                Mobile-First
+              </span>
+              <span
+                class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/10">
+                <svg class="w-3 h-3 text-[#e2c290]" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10" />
+                </svg>
+                Garansi Revisi
+              </span>
+            </div>
+
+            <!-- Primary Quick CTA -->
+            <div class="pt-1">
+              <a href="#order-builder"
+                class="group relative flex items-center justify-center gap-2.5 w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-[#e2c290] via-[#ecd2a6] to-[#d6b37c] text-[#0f0d36] font-bold text-sm shadow-[0_10px_28px_-6px_rgba(226,194,144,0.4)] hover:shadow-[0_14px_32px_-6px_rgba(226,194,144,0.55)] transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98]">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                </svg>
+                <span>Konsultasi &amp; Pesan Website</span>
+                <svg class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" viewBox="0 0 24 24"
+                  fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" />
+                </svg>
+              </a>
+            </div>
+          </header>
+
+          <!-- 2. Interactive Package & Price List Accordion -->
+          <section aria-labelledby="packages-heading" class="space-y-3">
+            <div class="flex items-center justify-between px-1">
+              <h2 id="packages-heading" class="text-xs font-semibold uppercase tracking-widest text-indigo-300/90">
+                Pilihan Paket Website
+              </h2>
+              <span class="text-[11px] text-indigo-300/60">Klik untuk rincian</span>
+            </div>
+
+            <div class="space-y-3" id="package-accordion">
+
+              <!-- Paket Starter -->
+              <div class="accordion-item glass-card rounded-2xl transition-all duration-200 hover:border-white/20">
+                <button type="button" class="accordion-trigger w-full flex items-center justify-between p-4 text-left"
+                  aria-expanded="false">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <div
+                      class="w-10 h-10 rounded-xl bg-white/[0.06] border border-white/10 flex items-center justify-center shrink-0 text-[#e2c290]">
+                      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path
+                          d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z" />
+                        <path
+                          d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z" />
+                        <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0" />
+                        <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" />
+                      </svg>
+                    </div>
+                    <div class="min-w-0">
+                      <h3 class="text-sm font-bold text-white truncate">Paket Starter</h3>
+                      <p class="text-xs text-indigo-200/70">Landing Page Fokus Konversi</p>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-2.5 shrink-0 ml-2">
+                    <div class="text-right">
+                      <span class="block text-[10px] text-indigo-300/70 leading-none">Mulai</span>
+                      <span class="text-sm font-extrabold text-[#e2c290]">499K</span>
+                    </div>
+                    <svg class="accordion-chevron w-4 h-4 text-indigo-300/70" viewBox="0 0 24 24" fill="none"
+                      stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="m6 9 6 6 6-6" />
+                    </svg>
+                  </div>
+                </button>
+
+                <div class="accordion-content">
+                  <div class="accordion-inner">
+                    <div class="px-4 pb-4 pt-1 border-t border-white/10 space-y-3.5">
+                      <ul class="space-y-2 pt-2 text-xs text-indigo-100/90">
+                        <li class="flex items-center gap-2">
+                          <svg class="w-3.5 h-3.5 text-[#e2c290] shrink-0" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12" />
+                          </svg>
+                          Landing page 1 halaman penuh
+                        </li>
+                        <li class="flex items-center gap-2">
+                          <svg class="w-3.5 h-3.5 text-[#e2c290] shrink-0" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12" />
+                          </svg>
+                          Desain custom sesuai branding
+                        </li>
+                        <li class="flex items-center gap-2">
+                          <svg class="w-3.5 h-3.5 text-[#e2c290] shrink-0" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12" />
+                          </svg>
+                          Responsif di semua perangkat (HP &amp; Desktop)
+                        </li>
+                        <li class="flex items-center gap-2">
+                          <svg class="w-3.5 h-3.5 text-[#e2c290] shrink-0" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12" />
+                          </svg>
+                          Free 3x revisi &amp; pengerjaan 3–5 hari
+                        </li>
+                      </ul>
+                      <button type="button" data-select-package="Paket Starter (Mulai 399K)"
+                        class="select-package-btn w-full py-2.5 px-4 rounded-xl bg-white/10 hover:bg-[#e2c290] text-white hover:text-[#0f0d36] border border-white/15 hover:border-[#e2c290] text-xs font-bold transition-all duration-200 active:scale-[0.98]">
+                        Pilih Paket Ini
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Paket Bisnis (Rekomendasi - Open by Default) -->
+              <div class="accordion-item is-open glass-card-highlight rounded-2xl transition-all duration-200">
+                <button type="button" class="accordion-trigger w-full flex items-center justify-between p-4 text-left"
+                  aria-expanded="true">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <div
+                      class="w-10 h-10 rounded-xl bg-[#e2c290]/15 border border-[#e2c290]/35 flex items-center justify-center shrink-0 text-[#e2c290]">
+                      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <rect width="20" height="14" x="2" y="7" rx="2" ry="2" />
+                        <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+                      </svg>
+                    </div>
+                    <div class="min-w-0">
+                      <div class="flex items-center gap-2 flex-wrap">
+                        <h3 class="text-sm font-bold text-white">Paket Bisnis</h3>
+                        <span
+                          class="inline-flex items-center px-2 py-0.5 rounded-full bg-[#e2c290] text-[#0f0d36] text-[10px] font-extrabold uppercase tracking-wide">
+                          Rekomendasi
+                        </span>
+                      </div>
+                      <p class="text-xs text-indigo-200/75 mt-0.5">Company Profile &amp; Jasa Lengkap</p>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-2.5 shrink-0 ml-2">
+                    <div class="text-right">
+                      <span class="block text-[10px] text-indigo-200/75 leading-none">Mulai</span>
+                      <span class="text-sm font-extrabold text-[#e2c290]">899K</span>
+                    </div>
+                    <svg class="accordion-chevron w-4 h-4 text-[#e2c290]" viewBox="0 0 24 24" fill="none"
+                      stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="m6 9 6 6 6-6" />
+                    </svg>
+                  </div>
+                </button>
+
+                <div class="accordion-content">
+                  <div class="accordion-inner">
+                    <div class="px-4 pb-4 pt-1 border-t border-[#e2c290]/20 space-y-3.5">
+                      <ul class="space-y-2 pt-2 text-xs text-indigo-50/95">
+                        <li class="flex items-center gap-2">
+                          <svg class="w-3.5 h-3.5 text-[#e2c290] shrink-0" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12" />
+                          </svg>
+                          4–7 halaman lengkap (Beranda, Layanan, Kontak, dll)
+                        </li>
+                        <li class="flex items-center gap-2">
+                          <svg class="w-3.5 h-3.5 text-[#e2c290] shrink-0" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12" />
+                          </svg>
+                          disc 50% domain <span class="font-semibold text-[#e2c290]">.com</span>untuk tahun pertama
+                        </li>
+                        <li class="flex items-center gap-2">
+                          <svg class="w-3.5 h-3.5 text-[#e2c290] shrink-0" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12" />
+                          </svg>
+                          Integrasi tombol order WhatsApp &amp; Google Maps
+                        </li>
+                        <li class="flex items-center gap-2">
+                          <svg class="w-3.5 h-3.5 text-[#e2c290] shrink-0" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12" />
+                          </svg>
+                          Estimasi pengerjaan 6–7 hari
+                        </li>
+                      </ul>
+                      <button type="button" data-select-package="Paket Bisnis (Mulai 799K)"
+                        class="select-package-btn w-full py-2.5 px-4 rounded-xl bg-[#e2c290] hover:bg-[#f0dab3] text-[#0f0d36] text-xs font-extrabold shadow-md transition-all duration-200 active:scale-[0.98]">
+                        Pilih Paket Ini
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Paket Toko -->
+              <div class="accordion-item glass-card rounded-2xl transition-all duration-200 hover:border-white/20">
+                <button type="button" class="accordion-trigger w-full flex items-center justify-between p-4 text-left"
+                  aria-expanded="false">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <div
+                      class="w-10 h-10 rounded-xl bg-white/[0.06] border border-white/10 flex items-center justify-center shrink-0 text-[#e2c290]">
+                      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+                        <path d="M3 6h18" />
+                        <path d="M16 10a4 4 0 0 1-8 0" />
+                      </svg>
+                    </div>
+                    <div class="min-w-0">
+                      <h3 class="text-sm font-bold text-white truncate">Paket Toko</h3>
+                      <p class="text-xs text-indigo-200/70">Katalog &amp; Checkout WhatsApp</p>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-2.5 shrink-0 ml-2">
+                    <div class="text-right">
+                      <span class="block text-[10px] text-indigo-300/70 leading-none">Mulai</span>
+                      <span class="text-sm font-extrabold text-[#e2c290]">1,2JT</span>
+                    </div>
+                    <svg class="accordion-chevron w-4 h-4 text-indigo-300/70" viewBox="0 0 24 24" fill="none"
+                      stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="m6 9 6 6 6-6" />
+                    </svg>
+                  </div>
+                </button>
+
+                <div class="accordion-content">
+                  <div class="accordion-inner">
+                    <div class="px-4 pb-4 pt-1 border-t border-white/10 space-y-3.5">
+                      <ul class="space-y-2 pt-2 text-xs text-indigo-100/90">
+                        <li class="flex items-center gap-2">
+                          <svg class="w-3.5 h-3.5 text-[#e2c290] shrink-0" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12" />
+                          </svg>
+                          Katalog produk online rapi &amp; kategori jelas
+                        </li>
+                        <li class="flex items-center gap-2">
+                          <svg class="w-3.5 h-3.5 text-[#e2c290] shrink-0" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12" />
+                          </svg>
+                          Fitur keranjang belanja &amp; order langsung via WA
+                        </li>
+                        <li class="flex items-center gap-2">
+                          <svg class="w-3.5 h-3.5 text-[#e2c290] shrink-0" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12" />
+                          </svg>
+                          Manajemen produk mudah dikelola sendiri
+                        </li>
+                      </ul>
+                      <button type="button" data-select-package="Paket Toko (Mulai 999K)"
+                        class="select-package-btn w-full py-2.5 px-4 rounded-xl bg-white/10 hover:bg-[#e2c290] text-white hover:text-[#0f0d36] border border-white/15 hover:border-[#e2c290] text-xs font-bold transition-all duration-200 active:scale-[0.98]">
+                        Pilih Paket Ini
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </section>
+
+          <!-- 3. Smart WhatsApp Order Builder -->
+          <section id="order-builder" aria-labelledby="order-heading"
+            class="glass-card rounded-2xl p-5 space-y-4 transition-all duration-300">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <span
+                  class="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-[#e2c290]">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 20h9" />
+                    <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
+                  </svg>
+                  Smart Order Builder
+                </span>
+                <h2 id="order-heading" class="text-base font-bold text-white mt-0.5">
+                  Konsultasi &amp; Pesan Cepat
+                </h2>
+                <p class="text-xs text-indigo-200/70 mt-0.5">
+                  Isi singkat detail bisnis Anda, pesan otomatis tersusun rapi ke WhatsApp.
+                </p>
+              </div>
+            </div>
+
+            <form id="wa-order-form" class="space-y-4" novalidate>
+              <!-- Nama / Nama Usaha -->
+              <div class="space-y-1.5">
+                <label for="client-name" class="block text-xs font-semibold text-indigo-100">
+                  Nama / Nama Usaha <span class="text-[#e2c290]">*</span>
+                </label>
+                <input type="text" id="client-name" name="clientName" placeholder="Contoh: Budi — Kopi Senja"
+                  autocomplete="name"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-[#0f0d36]/70 border border-white/15 text-sm text-white placeholder-indigo-300/40 focus:outline-none focus:border-[#e2c290] focus:ring-2 focus:ring-[#e2c290]/25 transition" />
+                <p id="name-error" class="hidden text-[11px] text-rose-300">
+                  Mohon isi nama atau nama usaha Anda terlebih dahulu.
+                </p>
+              </div>
+
+              <!-- Jenis Bisnis (Quick-Select Chips) -->
+              <div class="space-y-2">
+                <label class="block text-xs font-semibold text-indigo-100">
+                  Jenis Bisnis
+                </label>
+                <div class="flex flex-wrap gap-1.5" id="business-type-chips" role="radiogroup"
+                  aria-label="Jenis Bisnis">
+                  <button type="button" data-business="UMKM / Toko"
+                    class="biz-chip active px-3 py-1.5 rounded-lg text-xs font-medium border transition-all duration-150 bg-[#e2c290]/20 border-[#e2c290] text-[#f0dab3]">
+                    UMKM / Toko
+                  </button>
+                  <button type="button" data-business="Cafe / Resto"
+                    class="biz-chip px-3 py-1.5 rounded-lg text-xs font-medium border transition-all duration-150 bg-white/[0.04] border-white/10 text-indigo-200 hover:bg-white/10">
+                    Cafe / Resto
+                  </button>
+                  <button type="button" data-business="Jasa / Portfolio"
+                    class="biz-chip px-3 py-1.5 rounded-lg text-xs font-medium border transition-all duration-150 bg-white/[0.04] border-white/10 text-indigo-200 hover:bg-white/10">
+                    Jasa / Portfolio
+                  </button>
+                  <button type="button" data-business="Klinik / Perusahaan"
+                    class="biz-chip px-3 py-1.5 rounded-lg text-xs font-medium border transition-all duration-150 bg-white/[0.04] border-white/10 text-indigo-200 hover:bg-white/10">
+                    Klinik / Perusahaan
+                  </button>
+                  <button type="button" data-business="Lainnya"
+                    class="biz-chip px-3 py-1.5 rounded-lg text-xs font-medium border transition-all duration-150 bg-white/[0.04] border-white/10 text-indigo-200 hover:bg-white/10">
+                    Lainnya
+                  </button>
+                </div>
+              </div>
+
+              <!-- Paket yang Diminati -->
+              <div class="space-y-1.5">
+                <label for="selected-package" class="block text-xs font-semibold text-indigo-100">
+                  Paket yang Diminati
+                </label>
+                <div class="relative">
+                  <select id="selected-package" name="selectedPackage"
+                    class="w-full appearance-none px-3.5 py-2.5 pr-9 rounded-xl bg-[#0f0d36]/80 border border-white/15 text-sm text-white focus:outline-none focus:border-[#e2c290] focus:ring-2 focus:ring-[#e2c290]/25 transition cursor-pointer">
+                    <option value="Paket Bisnis (Mulai 799K)" selected>Paket Bisnis (Mulai 799K) — Rekomendasi</option>
+                    <option value="Paket Starter (Mulai 399K)">Paket Starter (Mulai 399K)</option>
+                    <option value="Paket Toko (Mulai 999K)">Paket Toko (Mulai 999K)</option>
+                    <option value="Konsultasi Dulu (Belum Menentukan Paket)">Konsultasi Dulu (Belum Menentukan)</option>
+                  </select>
+                  <svg class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#e2c290]"
+                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="m6 9 6 6 6-6" />
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Catatan Tambahan -->
+              <div class="space-y-1.5">
+                <label for="client-notes" class="block text-xs font-semibold text-indigo-100">
+                  Catatan Tambahan <span class="text-indigo-300/60 font-normal">(Opsional)</span>
+                </label>
+                <textarea id="client-notes" name="clientNotes" rows="2"
+                  placeholder="Misal: Belum punya domain, butuh cepat, atau mau tanya fitur..."
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-[#0f0d36]/70 border border-white/15 text-sm text-white placeholder-indigo-300/40 focus:outline-none focus:border-[#e2c290] focus:ring-2 focus:ring-[#e2c290]/25 transition resize-none"></textarea>
+              </div>
+
+              <!-- Submit Button -->
+              <button type="submit"
+                class="w-full flex items-center justify-center gap-2 py-3.5 px-5 rounded-xl bg-gradient-to-r from-[#e2c290] to-[#d6b37c] hover:from-[#f0dab3] hover:to-[#e2c290] text-[#0f0d36] font-extrabold text-sm shadow-[0_8px_24px_-6px_rgba(226,194,144,0.45)] transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98]">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 2 11 13" />
+                  <path d="m22 2-7 20-4-9-9-4Z" />
+                </svg>
+                <span>Kirim ke WhatsApp</span>
+              </button>
+            </form>
+          </section>
+
+          <!-- 4. Preview Karya / Live Demo Showcase -->
+          <section aria-labelledby="showcase-heading" class="space-y-3">
+            <div class="flex items-center justify-between px-1">
+              <h2 id="showcase-heading" class="text-xs font-semibold uppercase tracking-widest text-indigo-300/90">
+                Karya &amp; Live Demo
+              </h2>
+              <span class="text-[11px] text-indigo-300/60">Geser →</span>
+            </div>
+
+            <!-- Horizontal Showcase Cards -->
+            <div class="flex gap-3 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-1">
+
+              <!-- Demo Card 1: Netra Home -->
+              <a href="https://www.ahmadparidi.my.id" target="_blank" rel="noopener noreferrer"
+                class="group snap-start shrink-0 w-[76%] sm:w-[68%] glass-card rounded-2xl p-3.5 hover:border-[#e2c290]/40 transition-all duration-200 hover:-translate-y-0.5">
+                <!-- Mini Preview Image -->
+                <div class="h-28 rounded-xl bg-[#0c0a2b] border border-white/10 overflow-hidden relative mb-3">
+                  <img src="assets/netra-home.jpg" alt="Preview Netra Home — Real Estate Landing Page" loading="lazy"
+                    class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300" />
+                  <div
+                    class="absolute inset-0 bg-gradient-to-t from-[#0f0d36]/75 via-transparent to-transparent pointer-events-none">
+                  </div>
+                  <span
+                    class="absolute top-2 right-2 text-[9px] px-2 py-0.5 rounded-full bg-[#0f0d36]/80 backdrop-blur-sm border border-[#e2c290]/35 text-[#e2c290] font-semibold">Property</span>
+                </div>
+
+                <div class="flex items-center justify-between gap-2">
+                  <div>
+                    <h3 class="text-sm font-bold text-white group-hover:text-[#e2c290] transition">Netra Home</h3>
+                    <p class="text-[11px] text-indigo-200/70">Real Estate Landing Page</p>
+                  </div>
+                  <span
+                    class="w-7 h-7 rounded-lg bg-white/[0.06] border border-white/10 flex items-center justify-center text-indigo-200 group-hover:text-[#e2c290] group-hover:border-[#e2c290]/40 transition">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M7 7h10v10" />
+                      <path d="M7 17 17 7" />
+                    </svg>
+                  </span>
+                </div>
+              </a>
+
+              <!-- Demo Card 2: Netra Food -->
+              <a href="https://www.ahmadparidi.my.id" target="_blank" rel="noopener noreferrer"
+                class="group snap-start shrink-0 w-[76%] sm:w-[68%] glass-card rounded-2xl p-3.5 hover:border-[#e2c290]/40 transition-all duration-200 hover:-translate-y-0.5">
+                <!-- Mini Preview Image -->
+                <div class="h-28 rounded-xl bg-[#0e0c33] border border-white/10 overflow-hidden relative mb-3">
+                  <img src="assets/netra-food.jpg" alt="Preview Netra Food — Website Restoran &amp; Menu" loading="lazy"
+                    class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300" />
+                  <div
+                    class="absolute inset-0 bg-gradient-to-t from-[#0f0d36]/75 via-transparent to-transparent pointer-events-none">
+                  </div>
+                  <span
+                    class="absolute top-2 right-2 text-[9px] px-2 py-0.5 rounded-full bg-[#0f0d36]/80 backdrop-blur-sm border border-emerald-400/35 text-emerald-300 font-semibold">F&amp;B
+                    Menu</span>
+                </div>
+
+                <div class="flex items-center justify-between gap-2">
+                  <div>
+                    <h3 class="text-sm font-bold text-white group-hover:text-[#e2c290] transition">Netra Food</h3>
+                    <p class="text-[11px] text-indigo-200/70">Website Restoran &amp; Menu</p>
+                  </div>
+                  <span
+                    class="w-7 h-7 rounded-lg bg-white/[0.06] border border-white/10 flex items-center justify-center text-indigo-200 group-hover:text-[#e2c290] group-hover:border-[#e2c290]/40 transition">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M7 7h10v10" />
+                      <path d="M7 17 17 7" />
+                    </svg>
+                  </span>
+                </div>
+              </a>
+
+            </div>
+
+            <!-- Main Portfolio CTA -->
+            <a href="https://www.ahmadparidi.my.id" target="_blank" rel="noopener noreferrer"
+              class="flex items-center justify-between w-full py-3 px-4 rounded-xl glass-card hover:bg-white/[0.08] hover:border-white/20 text-xs font-semibold text-indigo-100 transition-all duration-200 active:scale-[0.99]">
+              <span class="flex items-center gap-2.5">
+                <svg class="w-4 h-4 text-[#e2c290]" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+                  <path d="M2 12h20" />
+                </svg>
+                Lihat Portofolio Utama Developer
+              </span>
+              <span class="text-[#e2c290] flex items-center gap-1">
+                ahmadparidi.my.id
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" />
+                </svg>
+              </span>
+            </a>
+          </section>
+
+          <!-- 5. Quick Copy Contact & Share Utilities -->
+          <section aria-label="Utilitas Kontak" class="grid grid-cols-2 gap-2.5 pt-1">
+            <button type="button" id="copy-wa-btn"
+              class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl glass-card hover:bg-white/[0.08] hover:border-white/20 text-xs font-medium text-indigo-100 transition-all duration-200 active:scale-[0.97]">
+              <svg class="w-3.5 h-3.5 text-[#e2c290]" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+              </svg>
+              <span>Salin Nomor WA</span>
+            </button>
+
+            <button type="button" id="share-page-btn"
+              class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl glass-card hover:bg-white/[0.08] hover:border-white/20 text-xs font-medium text-indigo-100 transition-all duration-200 active:scale-[0.97]">
+              <svg class="w-3.5 h-3.5 text-[#e2c290]" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="18" cy="5" r="3" />
+                <circle cx="6" cy="12" r="3" />
+                <circle cx="18" cy="19" r="3" />
+                <line x1="8.59" x2="15.42" y1="13.51" y2="17.49" />
+                <line x1="15.41" x2="8.59" y1="6.51" y2="10.49" />
+              </svg>
+              <span>Bagikan Halaman</span>
+            </button>
+          </section>
+
+          <!-- Footer -->
+          <footer class="text-center pt-2 space-y-1">
+            <p class="text-[11px] text-indigo-300/60">© 2026 Netradigi Web Development</p>
+          </footer>
+
+  </main>
+  </div>
+
+  <!-- Right Column: Desktop Sticky Brand Showcase -->
+  <aside aria-label="Brand Netradigi"
+    class="hidden lg:flex lg:sticky lg:top-0 lg:h-screen items-center justify-center bg-[#0d0b33]/95 overflow-hidden relative p-12">
+    <div
+      class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(27,23,92,0.45)_0%,rgba(11,9,38,0.96)_75%)] pointer-events-none">
+    </div>
+    <div class="relative z-10 w-full max-w-md flex flex-col items-center justify-center">
+      <img src="assets/netradigi-logo.jpg" alt="Netradigi — Web &amp; Mobile App"
+        class="w-full max-w-[380px] xl:max-w-[420px] h-auto select-none"
+        style="mask-image: radial-gradient(circle, black 62%, transparent 98%); -webkit-mask-image: radial-gradient(circle, black 62%, transparent 98%);" />
+    </div>
+  </aside>
+
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" role="status" aria-live="polite"
+    class="fixed bottom-5 left-1/2 lg:left-1/4 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-3
+    transition-all duration-300">
+    <div
+      class="flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#131144]/95 backdrop-blur-md border border-[#e2c290]/40 text-xs font-semibold text-white shadow-2xl whitespace-nowrap">
+      <svg class="w-4 h-4 text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="20 6 9 17 4 12" />
+      </svg>
+      <span id="toast-message">Nomor berhasil disalin!</span>
+    </div>
+  </div>
+
+  <script>
+      (function () {
+        const WA_NUMBER = '6281281278846';
+        const WA_DISPLAY = '0812-8127-8846';
+
+        // --- 1. Accordion Logic ---
+        const accordionItems = document.querySelectorAll('.accordion-item');
+        accordionItems.forEach((item) => {
+          const trigger = item.querySelector('.accordion-trigger');
+          trigger.addEventListener('click', () => {
+            const isOpen = item.classList.contains('is-open');
+
+            // Close other items for clean mobile layout
+            accordionItems.forEach((other) => {
+              other.classList.remove('is-open');
+              other.querySelector('.accordion-trigger').setAttribute('aria-expanded', 'false');
+            });
+
+            if (!isOpen) {
+              item.classList.add('is-open');
+              trigger.setAttribute('aria-expanded', 'true');
+            }
+          });
+        });
+
+        // --- 2. Package Selection -> Auto-fill Order Builder ---
+        const packageSelect = document.getElementById('selected-package');
+        const orderSection = document.getElementById('order-builder');
+        const clientNameInput = document.getElementById('client-name');
+
+        document.querySelectorAll('.select-package-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const pkgValue = btn.getAttribute('data-select-package');
+            if (pkgValue) {
+              packageSelect.value = pkgValue;
+            }
+
+            orderSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            orderSection.classList.remove('ring-pulse');
+            void orderSection.offsetWidth; // trigger reflow
+            orderSection.classList.add('ring-pulse');
+
+            setTimeout(() => {
+              clientNameInput.focus({ preventScroll: true });
+            }, 450);
+
+            showToast('Paket dipilih: ' + pkgValue.split(' (')[0]);
+          });
+        });
+
+        // --- 3. Business Type Chips ---
+        let selectedBusiness = 'UMKM / Toko';
+        const bizChips = document.querySelectorAll('.biz-chip');
+
+        bizChips.forEach((chip) => {
+          chip.addEventListener('click', () => {
+            selectedBusiness = chip.getAttribute('data-business');
+            bizChips.forEach((c) => {
+              c.classList.remove('active', 'bg-[#e2c290]/20', 'border-[#e2c290]', 'text-[#f0dab3]');
+              c.classList.add('bg-white/[0.04]', 'border-white/10', 'text-indigo-200');
+            });
+            chip.classList.add('active', 'bg-[#e2c290]/20', 'border-[#e2c290]', 'text-[#f0dab3]');
+            chip.classList.remove('bg-white/[0.04]', 'border-white/10', 'text-indigo-200');
+          });
+        });
+
+        // --- 4. Smart WhatsApp Order Builder Submit ---
+        const orderForm = document.getElementById('wa-order-form');
+        const nameError = document.getElementById('name-error');
+
+        clientNameInput.addEventListener('input', () => {
+          if (clientNameInput.value.trim()) {
+            nameError.classList.add('hidden');
+            clientNameInput.classList.remove('border-rose-400');
+          }
+        });
+
+        orderForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+
+          const name = clientNameInput.value.trim();
+          if (!name) {
+            nameError.classList.remove('hidden');
+            clientNameInput.classList.add('border-rose-400', 'animate-shake');
+            setTimeout(() => clientNameInput.classList.remove('animate-shake'), 350);
+            clientNameInput.focus();
+            return;
+          }
+
+          const chosenPackage = packageSelect.value;
+          const notes = document.getElementById('client-notes').value.trim();
+
+          const lines = [
+            'Halo *Netradigi*, saya ingin konsultasi & pesan website:',
+            '',
+            `• *Nama / Usaha:* ${name}`,
+            `• *Jenis Bisnis:* ${selectedBusiness}`,
+            `• *Paket Diminati:* ${chosenPackage}`,
+          ];
+
+          if (notes) {
+            lines.push(`• *Catatan:* ${notes}`);
+          }
+
+          lines.push('', 'Mohon info langkah selanjutnya. Terima kasih!');
+
+          const message = encodeURIComponent(lines.join('\n'));
+          const waUrl = `https://wa.me/${WA_NUMBER}?text=${message}`;
+
+          const opened = window.open(waUrl, '_blank', 'noopener,noreferrer');
+          if (!opened) {
+            window.location.href = waUrl;
+          }
+        });
+
+        // --- 5. Toast Helper ---
+        const toastEl = document.getElementById('toast');
+        const toastMsg = document.getElementById('toast-message');
+        let toastTimer;
+
+        function showToast(msg) {
+          toastMsg.textContent = msg;
+          toastEl.classList.remove('opacity-0', 'translate-y-3');
+          toastEl.classList.add('opacity-100', 'translate-y-0');
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => {
+            toastEl.classList.remove('opacity-100', 'translate-y-0');
+            toastEl.classList.add('opacity-0', 'translate-y-3');
+          }, 2500);
+        }
+
+        // --- 6. Clipboard Fallback Helper ---
+        async function copyText(text) {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+            return true;
+          }
+          const textarea = document.createElement('textarea');
+          textarea.value = text;
+          textarea.style.position = 'fixed';
+          textarea.style.opacity = '0';
+          document.body.appendChild(textarea);
+          textarea.focus();
+          textarea.select();
+          const ok = document.execCommand('copy');
+          document.body.removeChild(textarea);
+          return ok;
+        }
+
+        // Copy WA Number
+        document.getElementById('copy-wa-btn').addEventListener('click', async () => {
+          try {
+            await copyText(WA_DISPLAY.replace(/-/g, ''));
+            showToast('Nomor berhasil disalin!');
+          } catch {
+            showToast('Nomor WA: ' + WA_DISPLAY);
+          }
+        });
+
+        // Share Page
+        document.getElementById('share-page-btn').addEventListener('click', async () => {
+          const shareData = {
+            title: 'Netradigi — Jasa Pembuatan Website',
+            text: 'Cek layanan pembuatan website profesional dari Netradigi:',
+            url: window.location.href,
+          };
+
+          if (navigator.share) {
+            try {
+              await navigator.share(shareData);
+              return;
+            } catch (err) {
+              if (err && err.name === 'AbortError') return;
+            }
+          }
+
+          try {
+            await copyText(window.location.href);
+            showToast('Link halaman berhasil disalin!');
+          } catch {
+            showToast('Salin link dari address bar');
+          }
+        });
+      })();
+  </script>
+</body>
+
+</html>
